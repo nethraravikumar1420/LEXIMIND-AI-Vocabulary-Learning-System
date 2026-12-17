@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LexiMind – AI Vocabulary Learning System</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f7;--card:#fff;--tx:#1b2a41;--mu:#5b6b82;--ac:#1f3a5f;--ok:#1d7a46;--bad:#b3261e;--bd:#cfd8e3;--hi:#e7eefb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#18222f;--tx:#e6edf5;--mu:#9fb0c5;--ac:#6ea8fe;--ok:#4cc38a;--bad:#ff8a80;--bd:#2c3a4d;--hi:#1f2e45}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:#1f3a5f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header b{font-size:17px}header span{font-size:13px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px 16px 0;max-width:900px;margin:auto}
+nav button{flex:1;padding:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:12px 16px 30px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.tag{display:inline-block;background:var(--hi);border-radius:12px;padding:2px 10px;font-size:12px;margin-right:6px;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover{background:var(--hi)}.opt.r{border-color:var(--ok);background:rgba(40,160,90,.15)}.opt.w{border-color:var(--bad);background:rgba(200,50,40,.15)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+input[type=text]{padding:9px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:var(--card);color:var(--tx);width:min(260px,100%)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mu{color:var(--mu);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--bd);padding:5px 6px;text-align:right}th:first-child,td:first-child{text-align:left}
+.sc{overflow-x:auto}.bar{height:8px;border-radius:4px;background:var(--ac);display:inline-block;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.grid div{background:var(--hi);border-radius:8px;padding:8px;text-align:center}.grid b{display:block;font-size:22px}
+h3{margin:4px 0 8px;font-size:15px}
+.g{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}@media(max-width:760px){.g{grid-template-columns:1fr}}.row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:14px}.big{font-size:26px}.pb{height:10px;background:var(--hi);border-radius:5px;margin:6px 0 10px;overflow:hidden}.pb i{display:block;height:100%;background:#3b82f6}.pill{background:rgba(220,60,50,.15);color:var(--bad);border-radius:10px;padding:1px 9px;font-size:12px}.opt.w{border-width:2px}</style></head><body>
+<header><b>LexiMind – AI Vocabulary Learning System</b><span id="hd"></span></header>
+<main><div class="g"><div id="L"></div><aside id="R"></aside></div></main>
+<script>
+// ---- same engine as leximind.cpp (pretrained weights, forgetting curve, logistic regression, planner, distractors)
+const PW=[-1.6521,0.6031,3.3342,1.0776,-0.0443,-1.0321],NM=['bias','past accuracy','retention','word level','word length','lapses'];
+const RAW=`scarce|adjective|not enough; rare|Fresh water is scarce in the desert.|1
+hinder|verb|to make something difficult to do|Heavy rain may hinder the rescue work.|1
+diligent|adjective|working hard and carefully|A diligent student revises every day.|1
+conserve|verb|to save and protect from waste|We should conserve water and electricity.|1
+vivid|adjective|bright, clear and full of life|She gave a vivid description of the festival.|1
+obstacle|noun|something that blocks the way|Fear is the biggest obstacle to success.|1
+modest|adjective|not showy; humble|He is modest about his achievements.|1
+gather|verb|to bring or come together|Students gather in the hall at nine.|1
+abundant|adjective|existing in large quantity|Rice is abundant in the delta region.|2
+reluctant|adjective|unwilling and hesitant|He was reluctant to speak in public.|2
+fragile|adjective|easily broken or damaged|Handle the fragile glass with care.|2
+inspire|verb|to fill with the urge to do something good|Good teachers inspire their students.|2
+summit|noun|the highest point|They reached the summit at dawn.|2
+reliable|adjective|able to be trusted|She is a reliable friend.|2
+enhance|verb|to improve the quality of|Practice will enhance your skills.|2
+benefit|noun|an advantage or gain|Exercise has many health benefits.|2
+meticulous|adjective|very careful about details|A meticulous editor checks every comma.|3
+eloquent|adjective|fluent and persuasive in speaking|The principal gave an eloquent speech.|3
+mitigate|verb|to make less severe|Trees mitigate the effect of heat.|3
+ambiguous|adjective|having more than one possible meaning|The ambiguous answer confused everyone.|3
+resilience|noun|ability to recover quickly|Her resilience helped her after failure.|3
+prudent|adjective|careful and sensible about the future|It is prudent to save some money.|3
+contemplate|verb|to think about deeply|He contemplated changing his career.|3
+anomaly|noun|something unusual or irregular|The data had one clear anomaly.|3
+ephemeral|adjective|lasting a very short time|Fame can be ephemeral.|4
+pragmatic|adjective|dealing with things in a practical way|She took a pragmatic approach to the problem.|4
+substantiate|verb|to support a claim with evidence|Please substantiate your claim with data.|4
+ubiquitous|adjective|found everywhere|Smartphones are ubiquitous today.|4
+scrutinize|verb|to examine very closely|Auditors scrutinize every transaction.|4
+dilemma|noun|a difficult choice between two options|He faced a dilemma between two job offers.|4
+candid|adjective|honest and direct|I appreciate your candid feedback.|4
+aggregate|noun|a total formed by combining parts|The aggregate score decided the winner.|4
+ostentatious|adjective|showy in order to impress|The ostentatious car attracted attention.|5
+obfuscate|verb|to make unclear or confusing|Jargon can obfuscate the real message.|5
+magnanimous|adjective|generous and forgiving|He was magnanimous in victory.|5
+ameliorate|verb|to make something bad better|New policies ameliorate living conditions.|5
+perfunctory|adjective|done quickly without real care|He gave the report a perfunctory glance.|5
+equanimity|noun|calmness under pressure|She faced the crisis with equanimity.|5
+capricious|adjective|changing mood or behaviour suddenly|The weather here is capricious.|5
+juxtapose|verb|to place side by side to compare|The exhibit juxtaposes old and new art.|5`;
+const fresh=()=>RAW.split('\n').map(r=>{const a=r.split('|');return{t:a[0],pos:a[1],m:a[2],e:a[3],lv:+a[4],taught:0,S:1,last:0,reps:0,lap:0,seen:0,cor:0}});
+let W=fresh(),wt=PW.slice(),day=1,sess=null,ss=0,lastScore=null;
+try{const s=JSON.parse(localStorage.getItem('leximind')||'null');if(s&&s.W&&s.W.length==40){W=s.W;wt=s.wt;day=s.day}}catch(e){}
+const save=()=>{try{localStorage.setItem('leximind',JSON.stringify({W,wt,day}))}catch(e){}};
+const R=i=>W[i].taught?Math.exp(-Math.max(0,day-W[i].last)/W[i].S):0;
+const feat=i=>{const w=W[i];return[1,(w.cor+1)/(w.seen+2),R(i),w.lv/5,w.t.length/12,Math.min(w.lap,5)/5]};
+const pred=i=>{const x=feat(i);let z=0;for(let k=0;k<6;k++)z+=wt[k]*x[k];return 1/(1+Math.exp(-z))};
+function learn(i,ok){const x=feat(i),p=pred(i),y=ok?1:0,w=W[i],r=R(i);for(let k=0;k<6;k++)wt[k]+=0.02*(y-p)*x[k];w.seen++;w.reps++;
+ if(ok){w.cor++;w.S=Math.min(60,w.S*(1.3+1.5*(1-r)))}else{w.lap++;w.S=Math.max(.5,w.S*.5)}w.last=day}
+function plan(n){const due=[];let sum=0,cnt=0,mas=0;W.forEach((w,i)=>{if(w.taught){const p=pred(i);sum+=p;cnt++;if(w.S>=7)mas++;if(p<.85)due.push([p,i])}});
+ due.sort((a,b)=>a[0]-b[0]);const out=due.slice(0,n).map(d=>d[1]);const avg=cnt?sum/cnt:1,slots=n-out.length;
+ let mx=slots<=0?0:(avg>.7?slots:Math.max(1,slots>>1));const cl=2+Math.floor(mas/4);
+ for(let lv=1;lv<=5&&lv<=cl;lv++)W.forEach((w,i)=>{if(!w.taught&&w.lv==lv&&mx>0){out.push(i);mx--}});return out}
+function ed(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!=b[j-1]));return d[a.length][b.length]}
+function dis(i,k){const sc=[];W.forEach((w,j)=>{if(j!=i){let s=(w.pos==W[i].pos?2:0)+1-Math.abs(w.lv-W[i].lv)/4+1-ed(W[i].t,w.t)/Math.max(W[i].t.length,w.t.length)+Math.random()*.3;sc.push([-s,j])}});
+ return sc.sort((a,b)=>a[0]-b[0]).slice(0,k).map(s=>s[1])}
+const SUF=[['ous','full of / having the quality of'],['ent','state or quality of'],['ate','to make or to do'],['ize','to make or to become'],['ity','state or quality of'],['ive','tending to'],['ble','able to be'],['ant','state or quality of']];
+function hint(w){for(const [e,m] of SUF)if(w.length>e.length+2&&w.endsWith(e))return '-'+e+' = '+m;return 'no common suffix – learn the whole word as one unit'}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function counts(){let n=0,l=0,s=0;W.forEach(w=>{if(!w.taught)n++;else if(w.S>=7)s++;else l++});return[n,l,s]}
+// ---- session
+function start(){ss++;sess={items:plan(8),q:0,score:0,asked:0};step()}
+function step(){const s=sess,v=$('#c');if(s.q>=s.items.length){lastScore=s.score+'/'+s.asked;sess=null;save();render();return}
+ const i=s.items[s.q],w=W[i];
+ if(!w.taught){w.taught=1;w.S=1;w.last=day;v.innerHTML=`<span class="tag">New word</span><span class="tag">level ${w.lv}</span><h2 style="margin:8px 0">${w.t} <small class="mu">(${w.pos})</small></h2><p><b>Meaning:</b> ${esc(w.m)}<br><b>Example:</b> ${esc(w.e)}<br><b>Hint:</b> ${esc(hint(w.t))}</p><button class="btn" id="nx">Got it →</button>`;
+  $('#nx').onclick=()=>{s.q++;step()};return}
+ const p=pred(i),pc=Math.round(p*100);let h=`<span class="tag">Predicted recall ${pc}%</span>`;
+ if(p<.5){const o=dis(i,3);o.push(i);o.sort(()=>Math.random()-.5);h+=`<span class="tag">Multiple choice</span><h3>What does “${w.t}” (${w.pos}) mean?</h3>`+o.map(j=>`<button class="opt" data-j="${j}">${esc(W[j].m)}</button>`).join('');v.innerHTML=h+'<div id="fb"></div>';
+  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j==i;v.querySelectorAll('.opt').forEach(x=>{x.disabled=1;if(+x.dataset.j==i)x.classList.add('r')});if(!ok){b.classList.add('w');b.textContent+='  (your answer)'}done(i,ok)});return}
+ if(p<.8)h+=`<span class="tag">Fill in the blank</span><h3>Word starting with “${w.t[0]}” (${w.pos}): ${esc(w.m)}</h3><p class="mu">pattern: ${w.t[0]+' _'.repeat(w.t.length-1)}</p>`;
+ else h+=`<span class="tag">Active recall</span><h3>Type the word for: ${esc(w.m)}</h3>`;
+ v.innerHTML=h+'<input type="text" id="an" autocomplete="off" autocapitalize="off"> <button class="btn" id="ck">Check</button><div id="fb"></div>';
+ const go=()=>{$('#an').disabled=1;$('#ck').disabled=1;done(i,$('#an').value.trim().toLowerCase()==w.t)};$('#ck').onclick=go;$('#an').onkeydown=e=>{if(e.key=='Enter')go()};$('#an').focus()}
+function done(i,ok){const s=sess,w=W[i];s.asked++;if(ok)s.score++;learn(i,ok);
+ $('#fb').innerHTML=`<p class="${ok?'ok':'bad'}">${ok?'Correct!':'Not quite – answer: '+w.t+'. '+esc(w.e)}</p><p class="mu">Memory strength: ${w.S.toFixed(1)} days | Hint: ${esc(hint(w.t))}</p><button class="btn" id="nx">Next question →</button>`;side();$('#nx').onclick=()=>{s.q++;step()};$('#nx').focus()}
+// ---- views (layout of the report's prototype screenshot: question card left, dashboard right)
+const f3=x=>(x>=0?'+':'')+x.toFixed(3);
+function side(){const sc=sess?sess.score+'/'+sess.asked:(lastScore||'–');$('#hd').textContent='Day '+day+' | Session '+Math.max(ss,1)+(sess?' | Question '+Math.min(sess.q+1,sess.items.length)+' of '+sess.items.length:'');
+ const[n,l,s]=counts(),r=[];W.forEach((w,i)=>{if(w.taught)r.push([pred(i),i])});r.sort((a,b)=>a[0]-b[0]);
+ $('#R').innerHTML=`<div class="c"><h3>Progress dashboard</h3><div class="row"><span>Total words</span><b>40</b></div><div class="row"><span>New / Learning / Strong</span><b>${n} / ${l} / ${s}</b></div><div class="pb"><i style="width:${(l+s)/.4}%"></i></div><div class="row"><span>Session score</span><b class="big">${sc}</b></div></div>
+ <div class="c"><h3>Words at risk of being forgotten</h3>${r.length?r.slice(0,4).map(x=>`<div class="row"><span>${W[x[1]].t}</span><span class="pill">${Math.round(x[0]*100)}% recall</span></div>`).join(''):'<p class="mu">Start a session to see words.</p>'}</div>
+ <div class="c"><h3>AI insights (model weights)</h3>${[[2,'retention'],[1,'past accuracy'],[3,'word level'],[5,'lapses']].map(k=>`<div class="row"><span>${k[1]}</span><span>${f3(wt[k[0]])}</span></div>`).join('')}</div>`}
+function render(){$('#L').innerHTML='<div class="c" id="c"></div>';
+ if(sess)step();else{const pl=plan(8).length;$('#c').innerHTML=`<h3>Day ${day}</h3><p>${pl} items planned for today: weakest words first, new words only when you are coping well.</p>${lastScore?`<p class="ok">Last session score: ${lastScore}</p>`:''}<button class="btn" id="st">Start session</button><button class="btn s" id="nd">Next day ⏭</button><button class="btn s" id="rs">Reset</button>`;
+  $('#st').onclick=start;$('#nd').onclick=()=>{day++;ss=0;lastScore=null;save();render()};$('#rs').onclick=()=>{W=fresh();wt=PW.slice();day=1;ss=0;lastScore=null;save();render()}}
+ side()}
+render();
+</script></body></html>

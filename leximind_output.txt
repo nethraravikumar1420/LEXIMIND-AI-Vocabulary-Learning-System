@@ -1,0 +1,359 @@
+============================================================
+   LexiMind - AI Vocabulary Learning System (pretrained model)
+============================================================
+
+[1] Pretrained recall-model weights loaded:
+    bias             -1.652
+    past accuracy    +0.603
+    retention        +3.334
+    word level       +1.078
+    word length      -0.044
+    lapses           -1.032
+
+[2] Automatic demonstration (simulated learner, 10 items per day)
+
+---------------
+ DEMO DAY 1
+---------------
+
+=== Learning session (day 1) : 10 items ===
+
+  [NEW WORD] scarce (adjective), level 1
+    meaning : not enough; rare
+    example : Fresh water is scarce in the desert.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] hinder (verb), level 1
+    meaning : to make something difficult to do
+    example : Heavy rain may hinder the rescue work.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] diligent (adjective), level 1
+    meaning : working hard and carefully
+    example : A diligent student revises every day.
+    hint    : -ent = state or quality of
+
+  [NEW WORD] conserve (verb), level 1
+    meaning : to save and protect from waste
+    example : We should conserve water and electricity.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] vivid (adjective), level 1
+    meaning : bright, clear and full of life
+    example : She gave a vivid description of the festival.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] obstacle (noun), level 1
+    meaning : something that blocks the way
+    example : Fear is the biggest obstacle to success.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] modest (adjective), level 1
+    meaning : not showy; humble
+    example : He is modest about his achievements.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] gather (verb), level 1
+    meaning : to bring or come together
+    example : Students gather in the hall at nine.
+    hint    : no common suffix - learn the whole word as one unit
+
+  [NEW WORD] abundant (adjective), level 2
+    meaning : existing in large quantity
+    example : Rice is abundant in the delta region.
+    hint    : -ant = state or quality of
+
+  [NEW WORD] reluctant (adjective), level 2
+    meaning : unwilling and hesitant
+    example : He was reluctant to speak in public.
+    hint    : -ant = state or quality of
+
+  Session score: 0/0
+
+--- Progress dashboard (day 1) ---
+  Total words: 40 | New: 30 | Learning: 10 | Strong: 0
+  Words at risk of being forgotten (predicted recall):
+    diligent      90%
+    conserve      90%
+    obstacle      90%
+    scarce        90%
+    hinder        90%
+
+---------------
+ DEMO DAY 2
+---------------
+
+=== Learning session (day 2) : 10 items ===
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 'd' (adjective): working hard and carefully
+    pattern: d _ _ _ _ _ _ _
+  Your answer: diligent
+  Correct!
+  Memory strength: 2.2 days
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 'c' (verb): to save and protect from waste
+    pattern: c _ _ _ _ _ _ _
+  Your answer: conserev
+  Not quite - answer: conserve. We should conserve water and electricity.
+  Memory strength: 0.5 days
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 'o' (noun): something that blocks the way
+    pattern: o _ _ _ _ _ _ _
+  Your answer: obstacle
+  Correct!
+  Memory strength: 2.2 days
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 's' (adjective): not enough; rare
+    pattern: s _ _ _ _ _
+  Your answer: scarec
+  Not quite - answer: scarce. Fresh water is scarce in the desert.
+  Memory strength: 0.5 days
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 'h' (verb): to make something difficult to do
+    pattern: h _ _ _ _ _
+  Your answer: hindre
+  Not quite - answer: hinder. Heavy rain may hinder the rescue work.
+  Memory strength: 0.5 days
+
+  [Predicted recall 51%] Fill in the blank
+  Word starting with 'm' (adjective): not showy; humble
+    pattern: m _ _ _ _ _
+  Your answer: modets
+  Not quite - answer: modest. He is modest about his achievements.
+  Memory strength: 0.5 days
+
+  [Predicted recall 51%] Fill in the blank
+  Word starting with 'g' (verb): to bring or come together
+    pattern: g _ _ _ _ _
+  Your answer: gather
+  Correct!
+  Memory strength: 2.2 days
+
+  [Predicted recall 51%] Fill in the blank
+  Word starting with 'v' (adjective): bright, clear and full of life
+    pattern: v _ _ _ _
+  Your answer: vivdi
+  Not quite - answer: vivid. She gave a vivid description of the festival.
+  Memory strength: 0.5 days
+
+  [Predicted recall 56%] Fill in the blank
+  Word starting with 'r' (adjective): unwilling and hesitant
+    pattern: r _ _ _ _ _ _ _ _
+  Your answer: reluctant
+  Correct!
+  Memory strength: 2.2 days
+
+  [Predicted recall 56%] Fill in the blank
+  Word starting with 'a' (adjective): existing in large quantity
+    pattern: a _ _ _ _ _ _ _
+  Your answer: abundant
+  Correct!
+  Memory strength: 2.2 days
+
+  Session score: 5/10
+
+---------------
+ DEMO DAY 3
+---------------
+
+=== Learning session (day 3) : 10 items ===
+
+  [Predicted recall 26%] Multiple choice
+  What does "conserve" (verb) mean?
+    A) to fill with the urge to do something good
+    B) to make something difficult to do
+    C) to bring or come together
+    D) to save and protect from waste
+  Your answer (A-D): B
+  Not quite - answer: conserve. We should conserve water and electricity.
+  Memory strength: 0.5 days
+
+  [Predicted recall 26%] Multiple choice
+  What does "scarce" (adjective) mean?
+    A) bright, clear and full of life
+    B) working hard and carefully
+    C) not showy; humble
+    D) not enough; rare
+  Your answer (A-D): D
+  Correct!
+  Memory strength: 1.3 days
+
+  [Predicted recall 27%] Multiple choice
+  What does "hinder" (verb) mean?
+    A) to bring or come together
+    B) to improve the quality of
+    C) to make something difficult to do
+    D) to save and protect from waste
+  Your answer (A-D): A
+  Not quite - answer: hinder. Heavy rain may hinder the rescue work.
+  Memory strength: 0.5 days
+
+  [Predicted recall 27%] Multiple choice
+  What does "modest" (adjective) mean?
+    A) not showy; humble
+    B) existing in large quantity
+    C) working hard and carefully
+    D) bright, clear and full of life
+  Your answer (A-D): A
+  Correct!
+  Memory strength: 1.3 days
+
+  [Predicted recall 27%] Multiple choice
+  What does "vivid" (adjective) mean?
+    A) not showy; humble
+    B) working hard and carefully
+    C) easily broken or damaged
+    D) bright, clear and full of life
+  Your answer (A-D): B
+  Not quite - answer: vivid. She gave a vivid description of the festival.
+  Memory strength: 0.5 days
+
+  [Predicted recall 75%] Fill in the blank
+  Word starting with 'd' (adjective): working hard and carefully
+    pattern: d _ _ _ _ _ _ _
+  Your answer: diligent
+  Correct!
+  Memory strength: 4.1 days
+
+  [Predicted recall 75%] Fill in the blank
+  Word starting with 'o' (noun): something that blocks the way
+    pattern: o _ _ _ _ _ _ _
+  Your answer: obstacle
+  Correct!
+  Memory strength: 4.1 days
+
+  [Predicted recall 75%] Fill in the blank
+  Word starting with 'g' (verb): to bring or come together
+    pattern: g _ _ _ _ _
+  Your answer: gathre
+  Not quite - answer: gather. Students gather in the hall at nine.
+  Memory strength: 1.1 days
+
+  [Predicted recall 78%] Fill in the blank
+  Word starting with 'r' (adjective): unwilling and hesitant
+    pattern: r _ _ _ _ _ _ _ _
+  Your answer: reluctant
+  Correct!
+  Memory strength: 4.1 days
+
+  [Predicted recall 79%] Fill in the blank
+  Word starting with 'a' (adjective): existing in large quantity
+    pattern: a _ _ _ _ _ _ _
+  Your answer: abundant
+  Correct!
+  Memory strength: 4.1 days
+
+  Session score: 6/10
+
+---------------
+ DEMO DAY 4
+---------------
+
+=== Learning session (day 4) : 9 items ===
+
+  [Predicted recall 22%] Multiple choice
+  What does "conserve" (verb) mean?
+    A) to make something difficult to do
+    B) to fill with the urge to do something good
+    C) to improve the quality of
+    D) to save and protect from waste
+  Your answer (A-D): D
+  Correct!
+  Memory strength: 1.3 days
+
+  [Predicted recall 23%] Multiple choice
+  What does "hinder" (verb) mean?
+    A) to save and protect from waste
+    B) to bring or come together
+    C) to make something difficult to do
+    D) to fill with the urge to do something good
+  Your answer (A-D): B
+  Not quite - answer: hinder. Heavy rain may hinder the rescue work.
+  Memory strength: 0.5 days
+
+  [Predicted recall 23%] Multiple choice
+  What does "vivid" (adjective) mean?
+    A) able to be trusted
+    B) existing in large quantity
+    C) bright, clear and full of life
+    D) working hard and carefully
+  Your answer (A-D): C
+  Correct!
+  Memory strength: 1.3 days
+
+  [Predicted recall 52%] Fill in the blank
+  Word starting with 'g' (verb): to bring or come together
+    pattern: g _ _ _ _ _
+  Your answer: gathre
+  Not quite - answer: gather. Students gather in the hall at nine.
+  Memory strength: 0.6 days
+
+  [Predicted recall 56%] Fill in the blank
+  Word starting with 's' (adjective): not enough; rare
+    pattern: s _ _ _ _ _
+  Your answer: scarec
+  Not quite - answer: scarce. Fresh water is scarce in the desert.
+  Memory strength: 0.6 days
+
+  [Predicted recall 55%] Fill in the blank
+  Word starting with 'm' (adjective): not showy; humble
+    pattern: m _ _ _ _ _
+  Your answer: modets
+  Not quite - answer: modest. He is modest about his achievements.
+  Memory strength: 0.6 days
+
+  [Predicted recall 83%] Active recall (type the word)
+  Meaning: working hard and carefully
+  Your answer: diligent
+  Correct!
+  Memory strength: 6.7 days
+
+  [Predicted recall 83%] Active recall (type the word)
+  Meaning: something that blocks the way
+  Your answer: obstacle
+  Correct!
+  Memory strength: 6.7 days
+
+  [NEW WORD] fragile (adjective), level 2
+    meaning : easily broken or damaged
+    example : Handle the fragile glass with care.
+    hint    : no common suffix - learn the whole word as one unit
+
+  Session score: 4/8
+
+--- Progress dashboard (day 4) ---
+  Total words: 40 | New: 29 | Learning: 11 | Strong: 0
+  Words at risk of being forgotten (predicted recall):
+    hinder        80%
+    conserve      85%
+    scarce        85%
+    modest        85%
+    gather        85%
+
+[3] Model weights after online learning (fine-tuned during the demo):
+    bias             -1.640
+    past accuracy    +0.603
+    retention        +3.331
+    word level       +1.085
+    word length      -0.027
+    lapses           -1.025
+
+[4] Benchmark: 30 simulated learners x 60 days, 8 items per day
+
+  Average recall probability over all 40 words
+  Day | Fixed flashcards | LexiMind (untrained) | LexiMind (pretrained)
+  ----+------------------+----------------------+----------------------
+   10 |       49.3%      |         20.0%        |         26.5%
+   20 |       35.8%      |         20.0%        |         30.4%
+   30 |       29.6%      |         21.3%        |         32.7%
+   40 |       27.9%      |         24.5%        |         35.9%
+   50 |       27.1%      |         26.0%        |         38.1%
+   60 |       26.6%      |         27.8%        |         40.3%
+
+  Day 60, learned words only: fixed 26.6% | untrained 96.9% | pretrained 91.8%
+  (Simulation results - not a trial with human learners.)
